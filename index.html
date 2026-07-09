@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORENTIN(1) - Manual Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        terminal: {
+                            bg: '#0a0e14',
+                            fg: '#b3b1ad',
+                            green: '#7fd962',
+                            cyan: '#39bae6',
+                            yellow: '#ffb454',
+                            magenta: '#d2a6ff',
+                            red: '#f07178',
+                            orange: '#ff8f40',
+                            blue: '#59c2ff',
+                            dim: '#626a73',
+                            border: '#1f2430',
+                        }
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                        'scanline': 'scanline 8s linear infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        scanline: {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100vh)' },
+                        },
+                        glow: {
+                            '0%': { textShadow: '0 0 2px currentColor' },
+                            '100%': { textShadow: '0 0 8px currentColor, 0 0 12px currentColor' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: #0a0e14;
+            background-image: 
+                radial-gradient(ellipse at top, #0f1419 0%, #0a0e14 70%),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.15) 2px,
+                    rgba(0, 0, 0, 0.15) 4px
+                );
+        }
+        
+        .crt-overlay {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            z-index: 100;
+        }
+        
+        .man-section {
+            scroll-margin-top: 2rem;
+        }
+        
+        .man-header {
+            border-bottom: 1px solid #1f2430;
+        }
+        
+        ::selection {
+            background: #39bae6;
+            color: #0a0e14;
+        }
+        
+        .indent-1 { padding-left: 2rem; }
+        .indent-2 { padding-left: 4rem; }
+        .indent-3 { padding-left: 6rem; }
+        
+        @media (max-width: 640px) {
+            .indent-1 { padding-left: 1rem; }
+            .indent-2 { padding-left: 2rem; }
+            .indent-3 { padding-left: 3rem; }
+        }
+    </style>
+</head>
+<body class="font-mono text-terminal-fg min-h-screen antialiased">
+    <div class="crt-overlay"></div>
+    
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
+        
+        <!-- Man page header -->
+        <header class="man-header pb-4 mb-8 flex justify-between items-center text-terminal-dim text-sm">
+            <span>CORENTIN(1)</span>
+            <span>User Commands</span>
+            <span>CORENTIN(1)</span>
+        </header>
+        
+        <!-- NAME Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">NAME</h2>
+            <p class="indent-1">
+                <span class="text-terminal-green font-bold">corentin</span> 
+                <span class="text-terminal-dim">-</span> 
+                SRE Dev+Ops Engineer & UNIX Teacher
+            </p>
+        </section>
+        
+        <!-- SYNOPSIS Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">SYNOPSIS</h2>
+            <p class="indent-1">
+                <span class="text-terminal-green font-bold">corentin</span>
+                <span class="text-terminal-cyan">[--hire]</span>
+                <span class="text-terminal-cyan">[--contact</span>
+                <span class="text-terminal-magenta">jobs@lebaron.sh</span><span class="text-terminal-cyan">]</span>
+                <span class="text-terminal-cyan">[--experience</span>
+                <span class="text-terminal-orange">10+years</span><span class="text-terminal-cyan">]</span>
+            </p>
+        </section>
+        
+        <!-- DESCRIPTION Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">DESCRIPTION</h2>
+            <div class="indent-1 space-y-4">
+                <p>
+                    <span class="text-terminal-green font-bold">corentin</span> is a nice guy (that's what my mother says) who likes to learn from others and help make the world a better place. Always smiling, feeling useful and participating in making people happy.
+                </p>
+                <p>
+                    Working in the IT world for over ten years with great human and technical adventures! Worked for large groups, small structures, startups, with people living less than a kilometre from home... and on other continents!
+                </p>
+                <p>
+                    <span class="text-terminal-dim">#</span> Pet companions: <span class="text-terminal-cyan">"Herr Ludwig Van Chacha"</span> (cat) and <span class="text-terminal-cyan">"Franz Chienbert"</span> (dog)
+                </p>
+            </div>
+        </section>
+        
+        <!-- OPTIONS Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">OPTIONS</h2>
+            <div class="indent-1 space-y-4">
+                <div>
+                    <p class="text-terminal-green font-bold">--nationality</p>
+                    <p class="indent-1 text-terminal-dim">French</p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--languages</p>
+                    <p class="indent-1">French, English, Japanese, Spanish, Greek, Chti</p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--uptime</p>
+                    <p class="indent-1"><span class="text-terminal-orange">31 years</span></p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--lived-in</p>
+                    <p class="indent-1">France, Bulgaria, Cyprus, Congo, Kuwait</p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--visited</p>
+                    <p class="indent-1 text-terminal-dim">England, Croatia, Jordan, Belgium, Egypt, Poland, Greece, Germany, Holland, Italy, Vatican, Ireland, Scotland, Portugal</p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--loves</p>
+                    <p class="indent-1">wife, cat, Devoxx, Weboob.org, Thinkpads, english boxing, climbing, crossfit, bike touring, l'echo des gnous, music, photography, coffee <span class="text-terminal-orange">(and chocolate)</span></p>
+                </div>
+                <div>
+                    <p class="text-terminal-green font-bold">--donates-to</p>
+                    <p class="indent-1 text-terminal-cyan">FreeBSD Foundation, Cloud Native Foundation</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SKILLS Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">SKILLS</h2>
+            <div class="indent-1 space-y-4">
+                <div>
+                    <p class="text-terminal-cyan font-bold mb-1">unix[]</p>
+                    <p class="indent-1">
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-green rounded mr-2 mb-1 inline-block">FreeBSD</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-red rounded mr-2 mb-1 inline-block">RedHat</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-fg rounded mr-2 mb-1 inline-block">VoidLinux</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-cyan rounded mr-2 mb-1 inline-block">Arch</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-magenta rounded mr-2 mb-1 inline-block">Gentoo</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-red rounded mr-2 mb-1 inline-block">Debian</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-blue rounded mr-2 mb-1 inline-block">NixOS</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="text-terminal-cyan font-bold mb-1">programming[]</p>
+                    <p class="indent-1">
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-orange rounded mr-2 mb-1 inline-block">Rust</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-green rounded mr-2 mb-1 inline-block">Python</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-cyan rounded mr-2 mb-1 inline-block">Golang</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-magenta rounded mr-2 mb-1 inline-block">Perl</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-yellow rounded mr-2 mb-1 inline-block">Shell</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-blue rounded mr-2 mb-1 inline-block">PHP</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-red rounded mr-2 mb-1 inline-block">Django</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-fg rounded mr-2 mb-1 inline-block">Lua</span>
+                        <span class="px-2 py-0.5 bg-terminal-border text-terminal-orange rounded mr-2 mb-1 inline-block">HTML/CSS/JS</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="text-terminal-cyan font-bold mb-1">technologies[]</p>
+                    <p class="indent-1 text-sm leading-relaxed">
+                        Backstage, Sonarcloud, Git, Ansible, Docker, LXC, VMware, ZFS, KVM, Proxmox, OpenVZ, OpenStack, Nutanix, Zabbix, Munin, Nagios, Shinken, MariaDB, PostgreSQL, Varnish, Nginx, Apache, HA-Proxy, Pfsense, Juniper, ELK Stack, Kubernetes, Rancher, Traefik, Terraform, RabbitMQ, Redis, GlusterFS, OpsGenie, Cloud-Init, Okta, ArgoCD, CircleCI, SOPS
+                    </p>
+                </div>
+                <div>
+                    <p class="text-terminal-cyan font-bold mb-1">providers[]</p>
+                    <p class="indent-1">
+                        <span class="text-terminal-blue">DigitalOcean</span> • 
+                        <span class="text-terminal-cyan">OVH</span> • 
+                        <span class="text-terminal-orange">AWS</span> • 
+                        <span class="text-terminal-yellow">GCP</span> • 
+                        <span class="text-terminal-magenta">Scaleway</span>
+                    </p>
+                </div>
+                <div>
+                    <p class="text-terminal-cyan font-bold mb-1">methodology[]</p>
+                    <p class="indent-1">Agility, Scrum, Jira, Confluence, OTRS, GLPI, ITIL</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- EXPERIENCE Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">EXPERIENCE</h2>
+            <div class="indent-1 space-y-6">
+                
+                <!-- Teacher -->
+                <div class="border-l-2 border-terminal-green pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Computer Science Instructor</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">Caen</span>
+                        <span class="text-terminal-dim text-sm ml-auto">2024 → now</span>
+                    </div>
+                    <p class="text-sm mb-2">Graduate Program (Master's level) - Advanced UNIX Systems Engineering</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Cybersecurity & Infrastructure hardening</li>
+                        <li><span class="text-terminal-dim">├──</span> Software Engineering & SRE practices</li>
+                        <li><span class="text-terminal-dim">└──</span> Cloud Platform architecture & operations</li>
+                    </ul>
+                </div>
+                
+                <!-- Altirnao -->
+                <div class="border-l-2 border-terminal-blue pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Lead SRE</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">Altirnao</span>
+                        <span class="text-terminal-dim text-sm ml-auto">2024 → Jun 2025</span>
+                    </div>
+                    <p class="text-sm mb-2">Working for Google on Google Drive Product - Building enterprise-grade solutions</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Lead DevX engineering</li>
+                        <li><span class="text-terminal-dim">├──</span> Cloud Platform engineering</li>
+                        <li><span class="text-terminal-dim">└──</span> Developer</li>
+                    </ul>
+                    <p class="text-terminal-dim text-xs mt-2">$ tech: Golang, Python, Shell, Terraform, GCP</p>
+                </div>
+                
+                <!-- PayFit -->
+                <div class="border-l-2 border-terminal-magenta pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Engineering Manager</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">PayFit</span>
+                        <span class="text-terminal-dim text-sm ml-auto">Sep 2022 → Feb 2023</span>
+                    </div>
+                    <p class="text-sm mb-2">Corp Security Team - Devs & Automation & Security projects</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Lead technical roadmap</li>
+                        <li><span class="text-terminal-dim">├──</span> Train engineering team</li>
+                        <li><span class="text-terminal-dim">├──</span> Solve complex issues</li>
+                        <li><span class="text-terminal-dim">└──</span> Improve PayFit security</li>
+                    </ul>
+                    <p class="text-terminal-dim text-xs mt-2">$ tech: Python, Shell, Linux, Django, OAuth2, Redis, Docker, AWS</p>
+                </div>
+                
+                <div class="border-l-2 border-terminal-magenta pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Senior Software & System Engineer</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">PayFit</span>
+                        <span class="text-terminal-dim text-sm ml-auto">Sep 2021 → Sep 2022</span>
+                    </div>
+                    <p class="text-sm mb-2">Corp IT Security Team - Devs & Security projects</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Created Linux devices management system</li>
+                        <li><span class="text-terminal-dim">├──</span> Developed mining blocked extension</li>
+                        <li><span class="text-terminal-dim">└──</span> Internal HRSI (automated onboarding/offboarding)</li>
+                    </ul>
+                    <p class="text-terminal-dim text-xs mt-2">$ tech: Python, Shell, Linux, K8s, ArgoCD, CircleCI, SOPS, Docker, MariaDB, Redis, JS</p>
+                </div>
+                
+                <!-- OVH R&D -->
+                <div class="border-l-2 border-terminal-cyan pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">R&D - UNIX System Engineer</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">OVH</span>
+                        <span class="text-terminal-dim text-sm ml-auto">Feb 2020 → Aug 2021</span>
+                    </div>
+                    <p class="text-sm mb-2">System Engineer Team + Volunteer Oncall Ops</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> New Rescue Linux Kernel (patched kernel for internal robots)</li>
+                        <li><span class="text-terminal-dim">├──</span> Bring Your Own Image (BYOI) feature</li>
+                        <li><span class="text-terminal-dim">└──</span> BAU: Fix and improve technologies & internal robots</li>
+                    </ul>
+                </div>
+                
+                <!-- OVH SRE -->
+                <div class="border-l-2 border-terminal-cyan pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Site Reliability Engineer</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">OVH</span>
+                        <span class="text-terminal-dim text-sm ml-auto">Sep 2018 → Jan 2020</span>
+                    </div>
+                    <p class="text-sm mb-2">Dedicated Operational BareMetal Team - Management of <span class="text-terminal-orange font-bold">+380k servers</span></p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Oncall: Infrastructure, Delivery, LBaaS, Private Network Vrack</li>
+                        <li><span class="text-terminal-dim">├──</span> International Trainer: US, India</li>
+                        <li><span class="text-terminal-dim">├──</span> Project Lead: Migration alerting/monitoring</li>
+                        <li><span class="text-terminal-dim">└──</span> Nantes Office Manager relay</li>
+                    </ul>
+                    <p class="text-terminal-dim text-xs mt-2">$ tech: Perl, Python, Bash, Golang, Unix, Cisco, Arista, Windows</p>
+                </div>
+                
+                <!-- RadioKing -->
+                <div class="border-l-2 border-terminal-orange pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">CIO / DevOps Engineer</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">RadioKing</span>
+                        <span class="text-terminal-dim text-sm ml-auto">2017 → 2018</span>
+                    </div>
+                    <p class="text-sm mb-2">GDPR officer, architecture, production environments, security</p>
+                    <p class="text-terminal-dim text-xs mt-2">$ tech: K8s, Python, Bash, Golang, Ansible, ELK, Docker, Swarm, Rancher, Terraform, ZFS, Redis, RabbitMQ, Postgres</p>
+                </div>
+                
+                <!-- ATE -->
+                <div class="border-l-2 border-terminal-yellow pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">DevOps / System Engineer</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">ATE</span>
+                        <span class="text-terminal-dim text-sm ml-auto">2016 → 2017</span>
+                    </div>
+                    <p class="text-sm mb-2">Management of <span class="text-terminal-orange font-bold">3000+ servers</span> - French Ministry of Education</p>
+                    <ul class="text-sm space-y-1">
+                        <li><span class="text-terminal-dim">├──</span> Python: video processing (SFTP, NFS4, FFMPEG, Pyinotify)</li>
+                        <li><span class="text-terminal-dim">├──</span> REST API development (Bottle/Flask)</li>
+                        <li><span class="text-terminal-dim">└──</span> PHP web application for ministry services</li>
+                    </ul>
+                </div>
+                
+                <!-- OVH Expert -->
+                <div class="border-l-2 border-terminal-cyan pl-4">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-1">
+                        <span class="text-terminal-green font-bold text-lg">Expert Technician</span>
+                        <span class="text-terminal-dim">@</span>
+                        <span class="text-terminal-cyan">OVH</span>
+                        <span class="text-terminal-dim text-sm ml-auto">2015 → 2016</span>
+                    </div>
+                    <p class="text-sm">Support Tools Developer, Customer infrastructure management, UNIX/BSD Cloud specialist</p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- FILES Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">FILES</h2>
+            <div class="indent-1 space-y-2 font-mono text-sm">
+                <p><span class="text-terminal-cyan">~/websites/</span><span class="text-terminal-green">lebaron.sh</span></p>
+                <p><span class="text-terminal-cyan">~/websites/</span><span class="text-terminal-green">pronostix.fr</span></p>
+            </div>
+        </section>
+        
+        <!-- NOTES Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">NOTES</h2>
+            <div class="indent-1 space-y-2">
+                <p><span class="text-terminal-dim">$</span> Uses <span class="text-terminal-cyan">Kinesis Advantage</span> keyboard in <span class="text-terminal-orange">bépo</span> layout</p>
+                <p><span class="text-terminal-dim">$</span> Sports: English/Thai boxing, Crossfit trainer, Climbing</p>
+            </div>
+        </section>
+        
+        <!-- QUOTE Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">QUOTE</h2>
+            <blockquote class="indent-1 border-l-4 border-terminal-green pl-4 italic">
+                <p class="text-terminal-fg">"Let me make an analogy between programs and recipes"</p>
+                <footer class="text-terminal-dim mt-1">— Richard Stallman</footer>
+            </blockquote>
+        </section>
+        
+        <!-- SEE ALSO Section -->
+        <section class="man-section mb-8">
+            <h2 class="text-terminal-yellow font-bold mb-2 tracking-wide">SEE ALSO</h2>
+            <p class="indent-1">
+                <a href="mailto:jobs@lebaron.sh" class="text-terminal-cyan hover:text-terminal-green transition-colors">jobs@lebaron.sh(7)</a>,
+                <a href="https://lebaron.sh" class="text-terminal-cyan hover:text-terminal-green transition-colors">lebaron.sh(1)</a>,
+                <span class="text-terminal-magenta">hire(1)</span>
+            </p>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="man-header pt-4 mt-8 border-t flex justify-between items-center text-terminal-dim text-sm">
+            <span>Linux</span>
+            <span>December 2024</span>
+            <span>CORENTIN(1)</span>
+        </footer>
+        
+        <!-- Blinking cursor -->
+        <div class="mt-8 text-terminal-green">
+            <span class="text-terminal-dim">$</span> <span class="animate-blink">█</span>
+        </div>
+        
+    </div>
+</body>
+</html>
